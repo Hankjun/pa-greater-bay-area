@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="深圳、广州、香港艺术作品集与音乐留学账号档案。从城市、专题和公开来源查阅机构、工作室与老师。">
+<title>PA 大湾区</title>
+<link rel="stylesheet" href="style.css">
+<script src="accounts.js" defer></script>
+<script src="hong-kong.js" defer></script>
+<script src="expansion.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#catalog">跳至账号目录</a>
+<header class="site-head">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">PA</span><span>PA 大湾区</span></a>
+    <nav aria-label="主导航"><a href="#shelves">专题书架</a><a href="#catalog">账号目录</a><a href="#method">收录口径</a><button id="open-saved" class="small-button" aria-pressed="false">我的清单 <span id="saved-total">0</span></button></nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <section class="intro">
+        <div class="snapshot"><span></span> 100 份档案 · 2026.12.07 更新</div>
+        <h1>PA <span>大湾区</span></h1>
+        <p>沿着城市、专业与公开证据，查阅艺术作品集和音乐留学的机构、工作室与老师。</p>
+        <a class="primary" href="#catalog">浏览账号档案</a>
+      </section>
+      <section class="cities" aria-label="按城市查看">
+        <div class="cities-head"><span>城市索引</span><span>深圳 · 广州 · 香港</span></div>
+        <button data-city="深圳"><span class="city-en">SHENZHEN</span><strong>深圳</strong><span class="city-count"></span></button>
+        <button data-city="广州"><span class="city-en">GUANGZHOU</span><strong>广州</strong><span class="city-count"></span></button>
+        <button data-city="香港"><span class="city-en">HONG KONG</span><strong>香港</strong><span class="city-count"></span></button>
+      </section>
+    </div>
+  </div>
+  <div class="wrap">
+    <section id="shelves" class="section" aria-labelledby="shelves-title">
+      <div class="section-head">
+        <h2 id="shelves-title">专题书架</h2>
+        <p>按想了解的问题，找一组可核对的档案。</p>
+      </div>
+      <div id="shelf-list" class="shelf-grid"></div>
+    </section>
+    <section id="catalog" class="section" aria-labelledby="catalog-title">
+      <div class="section-head"><h2 id="catalog-title">账号目录</h2><button class="text-button" id="reset">重置筛选</button></div>
+      <div class="filters">
+        <label class="search"><span class="label">搜索档案</span><input type="search" id="search" placeholder="账号名、小红书号、专业或关键词"></label>
+        <label><span class="label">城市</span><select id="city"><option value="">全部城市</option><option>深圳</option><option>广州</option><option>香港</option></select></label>
+        <label><span class="label">角色</span><select id="kind"><option value="">全部角色</option><option>机构</option><option>工作室</option><option>个人老师</option><option>团队个人号</option></select></label>
+        <label><span class="label">方向</span><select id="focus"><option value="">全部方向</option><option>艺术</option><option>音乐</option></select></label>
+        <label><span class="label">证据</span><select id="evidence"><option value="">全部证据</option><option value="native">小红书实采</option><option value="archive">参考站历史快照</option><option value="official">官网／院校核对</option></select></label>
+        <label><span class="label">排序</span><select id="sort"><option value="">收录顺序</option><option value="fans">粉丝数</option><option value="engagement">获赞与收藏</option></select></label>
+      </div>
+      <div class="results-head"><p id="result-summary" role="status"></p><label class="check"><input type="checkbox" id="local-only"> 仅看有本地坐标的档案</label></div>
+      <div id="results" class="results"></div>
+    </section>
+    <section id="method" class="section methods" aria-labelledby="method-title">
+      <div><h2 id="method-title">收录口径</h2><p>按账号或独立公开档案收录，同一团队的机构号和个人号各自保留。</p></div>
+      <dl>
+        <dt>城市</dt><dd>本地坐标来自主页城市、官网地址或明确的本地经营证据。仅在简介或笔记里显示服务覆盖的城市另作标记。赴港申请、香港院校案例和跨境学员不作为香港坐标。</dd>
+        <dt>小红书实采</dt><dd>12 月 6 日及 7 日打开公开主页采集。首轮档案含 30／90 天抽样，只有编辑日期的笔记未计入发文下界。12 月 7 日新增档案侧重核对主页、公开指标和代表笔记，评论和发文量待补。</dd>
+        <dt>参考站历史快照</dt><dd>来自 PA 琅琊榜的账号档案，保留原快照日期和原始档案链接。跨平台账号分开记录，抖音指标不参与小红书排序。</dd>
+        <dt>官网与院校公告</dt><dd>机构官网、导师团队页和院校试镜公告用于核对地区和业务。录制场地、考试录像等相邻服务会在详情注明具体用途。小红书数据待采。</dd>
+        <dt>怎么看榜单</dt><dd>互动反映各档案采集时的公开传播，排序混有不同采集日期，缺失数字置后。评估教学服务还需核对实际授课老师、完整项目过程及书面条款。</dd>
+      </dl>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap"><strong>PA 大湾区</strong><a href="https://pa-langya-ranking-room.zaqprmhm56595.chatgpt.site/" target="_blank" rel="noopener">参考站 PA 琅琊榜</a></div></footer>
+<dialog id="dossier" aria-labelledby="dossier-title"><div id="dossier-content"></div></dialog>
+</body>
+</html>
