@@ -40,7 +40,7 @@
       <details class="monitor-card notes">
         <summary>时间与证据口径</summary>
         <p>批次按采集时间排列。笔记保留平台显示的发布时间或编辑时间。历史回顾单独标记。</p>
-        <p>每批显示成功读取的账号数。主页无入口、登录失效或读取受限时，保留缺口。</p>
+        <p>每批显示成功读取主页或笔记的账号数。主页无入口、登录失效或读取受限时，保留缺口。</p>
       </details>
     </aside>
     <div class="feed-column">
@@ -54,7 +54,7 @@
         <div class="feed-form">
           <label><span class="label">搜索</span><input type="search" id="feed-search" placeholder="账号、标题或摘要"></label>
           <label><span class="label">方向</span><select id="feed-focus"><option value="">全部方向</option><option>艺术</option><option>音乐</option></select></label>
-          <label><span class="label">批次</span><select id="feed-kind"><option value="">全部批次</option><option value="scheduled">定时采集</option><option value="archive">历史回顾</option></select></label>
+          <label><span class="label">批次</span><select id="feed-kind"><option value="">全部批次</option><option value="scheduled">定时采集</option><option value="manual">手动补更</option><option value="archive">历史回顾</option></select></label>
         </div>
       </section>
       <div id="feed" aria-label="动态时间轴" aria-busy="true"></div>

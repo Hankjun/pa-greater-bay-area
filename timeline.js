@@ -115,7 +115,7 @@ async function load() {
     if (data.version !== 1 || !Array.isArray(data.batches)) throw new Error('Unexpected feed');
     state.batches = [...data.batches].sort((a,b) =>
       (b.at || b.day).localeCompare(a.at || a.day));
-    const last = state.batches.find(batch => batch.kind === 'scheduled' || batch.kind === 'check');
+    const last = state.batches.find(batch => ['scheduled', 'manual', 'check'].includes(batch.kind));
     if (last) {
       const status = byId('monitor-status');
       status.textContent = statusNames[last.status] || '待核对';
