@@ -250,6 +250,11 @@ for (const button of document.querySelectorAll('[data-city]')) {
   const covered = all.filter(account => account.city !== name && inCity(account, name, false)).length;
   button.querySelector('.city-count').textContent = direct + ' 本地' + (covered ? ' · ' + covered + ' 覆盖' : '');
 }
+const profileCount = new Set(all.map(account => account.url).filter(url =>
+  /^https:\/\/www\.xiaohongshu\.com\/user\/profile\/[a-f\d]{24}$/.test(url)
+)).size;
+one('#snapshot-count').textContent = profileCount + ' 个小红书号 · ' + all.length + ' 份档案';
+
 renderShelves();
 render();
 followHash();
