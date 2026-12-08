@@ -149,3 +149,5 @@ dialog::backdrop{background:#090d0bc7}
  .methods{gap:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.timeline-entry{display:inline-block;margin:12px 0 0 14px;font-size:15px}

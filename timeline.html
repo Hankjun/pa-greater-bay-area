@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="PA 大湾区小红书动态。按八小时批次查阅深圳、广州、香港艺术作品集和音乐留学账号的公开笔记。">
+<title>小红书动态 · PA 大湾区</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timeline.css">
+<script src="accounts.js" defer></script>
+<script src="hong-kong.js" defer></script>
+<script src="expansion.js" defer></script>
+<script src="timeline.js" defer></script>
+</head>
+<body class="timeline-page">
+<a class="skip" href="#feed">跳至动态</a>
+<header class="site-head"><div class="wrap header-inner">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">PA</span><span>PA 大湾区</span></a>
+  <nav aria-label="主导航"><a class="directory-link" href="index.html#catalog">账号目录</a><a class="current" href="timeline.html" aria-current="page">小红书动态</a></nav>
+</div></header>
+<main class="wrap timeline-layout">
+  <section class="timeline-heading" aria-labelledby="timeline-title">
+    <p class="timeline-eyebrow">PA 大湾区 <span aria-hidden="true">/</span> 小红书</p>
+    <h1 id="timeline-title">小红书<span>动态</span></h1>
+    <p>追踪深圳、广州、香港的艺术作品集和音乐留学笔记。</p>
+  </section>
+  <div class="timeline-grid">
+    <aside class="timeline-sidebar" aria-label="采集信息">
+      <section class="monitor-card">
+        <h2>监控状态</h2>
+        <p id="monitor-status" class="monitor-pill" role="status">正在读取</p>
+        <dl>
+          <div><dt>计划采集</dt><dd>00:00、08:00、16:00</dd></div>
+          <div><dt>时区</dt><dd>北京时间</dd></div>
+          <div><dt>有小红书主页</dt><dd id="monitor-targets">—</dd></div>
+          <div><dt>最近核对</dt><dd id="monitor-last">—</dd></div>
+          <div><dt>最近批次覆盖</dt><dd id="monitor-coverage">—</dd></div>
+        </dl>
+      </section>
+      <details class="monitor-card notes">
+        <summary>时间与证据口径</summary>
+        <p>批次按采集时间排列。笔记保留平台显示的发布时间或编辑时间。历史回顾单独标记。</p>
+        <p>每批显示成功读取的账号数。主页无入口、登录失效或读取受限时，保留缺口。</p>
+      </details>
+    </aside>
+    <div class="feed-column">
+      <section class="feed-controls" aria-label="筛选动态">
+        <div id="feed-city" class="city-tabs" aria-label="城市">
+          <button type="button" data-city="" aria-pressed="true">全部</button>
+          <button type="button" data-city="深圳" aria-pressed="false">深圳</button>
+          <button type="button" data-city="广州" aria-pressed="false">广州</button>
+          <button type="button" data-city="香港" aria-pressed="false">香港</button>
+        </div>
+        <div class="feed-form">
+          <label><span class="label">搜索</span><input type="search" id="feed-search" placeholder="账号、标题或摘要"></label>
+          <label><span class="label">方向</span><select id="feed-focus"><option value="">全部方向</option><option>艺术</option><option>音乐</option></select></label>
+          <label><span class="label">批次</span><select id="feed-kind"><option value="">全部批次</option><option value="scheduled">定时采集</option><option value="archive">历史回顾</option></select></label>
+        </div>
+      </section>
+      <div id="feed" aria-label="动态时间轴" aria-busy="true"></div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><strong>PA 大湾区</strong><a href="index.html#catalog">浏览账号目录</a></div></footer>
+</body>
+</html>

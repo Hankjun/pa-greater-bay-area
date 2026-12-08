@@ -1,0 +1,50 @@
+.timeline-page{--timeline-yellow:#f1ce7e;--timeline-edge:#374239}
+.timeline-page nav .current{color:var(--lime)}
+.timeline-heading{padding:49px 0 35px;border-bottom:1px solid var(--timeline-edge)}
+.timeline-heading h1{margin:.13em 0 .22em;white-space:normal;font-size:clamp(42px,6.8vw,84px);font-family:var(--serif)}
+.timeline-heading h1 span{margin-left:.11em}
+.timeline-heading>p:last-child{color:var(--muted);font-size:17px}
+.timeline-eyebrow{color:var(--gold);font-size:14px;font-weight:650;letter-spacing:.07em}
+.timeline-eyebrow span{margin-inline:5px;color:var(--muted)}
+.timeline-grid{display:grid;grid-template-columns:minmax(0,1fr) 253px;grid-template-areas:"feed sidebar";gap:40px;margin:25px 0 52px}
+.feed-column{grid-area:feed;min-width:0}
+.timeline-sidebar{grid-area:sidebar;display:grid;align-content:start;gap:12px}
+.monitor-card{background:var(--deep);border:1px solid var(--timeline-edge);border-radius:8px;padding:16px}
+.monitor-card h2{font:700 19px/1.2 system-ui,sans-serif;letter-spacing:0}
+.monitor-pill{display:inline-block;margin-top:10px;border:1px solid #726448;background:#30291e;color:var(--timeline-yellow);padding:2px 9px;border-radius:20px;font-size:13px}
+.monitor-pill[data-state=complete]{border-color:#586449;background:#283323;color:var(--lime)}
+.monitor-card dl{margin:14px 0 0}
+.monitor-card dl div{border-top:1px solid var(--timeline-edge);padding:9px 0 0;margin-top:8px}
+.monitor-card dt{font-size:13px;color:var(--muted)}
+.monitor-card dd{margin:.12em 0 0;font-variant-numeric:tabular-nums;font-size:14px}
+.monitor-card summary{cursor:pointer;font-weight:650}
+.monitor-card.notes p{font-size:14px;color:var(--muted);margin-top:8px}
+.feed-controls{border-bottom:1px solid var(--timeline-edge);padding-bottom:14px}
+.city-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.city-tabs button{border:1px solid var(--timeline-edge);background:var(--deep);color:var(--text);border-radius:20px;padding:5px 15px;font-size:14px}
+.city-tabs button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--bg);font-weight:700}
+.feed-form{display:grid;grid-template-columns:minmax(120px,2fr) 1fr 1.1fr;gap:8px}
+.feed-form label{display:grid;gap:3px;min-width:0}
+.feed-form input,.feed-form select{border:1px solid var(--timeline-edge);background:#222a23;color:var(--text);width:100%;padding:7px 9px;border-radius:5px;height:39px;font-size:14px}
+.feed-form input::placeholder{color:var(--muted)}
+.feed-day{margin-top:23px}
+.feed-day>h2{font-size:27px;padding-bottom:10px}
+.feed-batches{margin-left:8px;padding-left:19px;border-left:1px solid #59694a}
+.feed-batch{position:relative;margin-bottom:16px;border:1px solid var(--timeline-edge);border-radius:8px;background:var(--deep);padding:13px 16px}
+.feed-batch::before{content:"";width:8px;height:8px;border:2px solid var(--lime);background:var(--bg);border-radius:50%;position:absolute;left:-27px;top:19px}
+.batch-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.batch-head h3{font:750 17px/1.3 system-ui,sans-serif}
+.batch-label{font-size:13px;color:var(--gold)}
+.batch-summary{margin-top:7px;color:var(--muted);font-size:14px}
+.feed-posts{margin:0;padding:0;list-style:none}
+.feed-post{border-top:1px solid var(--timeline-edge);margin-top:12px;padding-top:11px}
+.post-meta{font-size:13px;color:var(--muted);line-height:1.5}
+.post-meta strong{color:var(--lime);font-weight:650}
+.feed-post h4{margin:5px 0 4px;font-size:17px;line-height:1.4}
+.feed-post h4 a{color:var(--text);text-decoration:none}
+.feed-post h4 a:hover{text-decoration:underline;color:var(--timeline-yellow)}
+.feed-post p:last-child{font-size:15px;color:#d8ddd2}
+.feed-status{color:var(--muted);padding:20px 2px}
+.timeline-page footer{margin-top:12px}
+@media(max-width:850px){.timeline-grid{gap:20px;grid-template-columns:minmax(0,1fr) 210px}}
+@media(max-width:680px){.timeline-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"sidebar" "feed";gap:15px}.timeline-heading{padding:28px 0 20px}.timeline-sidebar{gap:7px}.monitor-card dl{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.timeline-page nav .current{display:inline-block}.timeline-page nav .directory-link{display:none}.feed-form{grid-template-columns:1fr 1fr}.feed-form label:first-child{grid-column:1/-1}.feed-batch{padding-inline:11px}}
