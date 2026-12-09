@@ -38,9 +38,12 @@ function matches(post) {
   if (!account || !/^[a-f\d]{24}$/.test(post.id)) return false;
   const query = byId('feed-search').value.trim().toLocaleLowerCase();
   const focus = byId('feed-focus').value;
-  return (!state.city || accountCities(account).includes(state.city)) &&
+  const matchesScope = state.city === 'wang' ? account.matrix === 'wang' :
+    state.city === 'national' ? account.sample === 'national' :
+    !state.city || accountCities(account).includes(state.city);
+  return matchesScope &&
     (!focus || (post.focus || account.focus || '').includes(focus)) &&
-    (!query || [post.title, post.summary, account.name].some(value =>
+    (!query || [post.title, post.summary, account.name, account.aliases].some(value =>
       String(value ?? '').toLocaleLowerCase().includes(query)));
 }
 
@@ -49,7 +52,7 @@ function renderPost(post) {
   const row = element('li', 'feed-post');
   const meta = element('p', 'post-meta');
   const time = post.dateLabel ? '笔记时间 ' + post.dateLabel : '笔记时间未核对';
-  const parts = [...new Set(accountCities(account)), post.focus, time, post.basis].filter(Boolean);
+  const parts = [...new Set(accountCities(account)), account.sample === 'national' && '全国对照', post.focus, time, post.basis].filter(Boolean);
   meta.append(element('strong', '', account.name), ' · ' + parts.join(' · '));
   const heading = element('h4');
   const link = element('a', '', post.title);

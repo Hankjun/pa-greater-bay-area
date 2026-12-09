@@ -2,8 +2,8 @@
 
 const all = [...accounts, ...hongKong, ...expansion];
 const one = (selector) => document.querySelector(selector);
-const filters = ['city', 'kind', 'focus', 'evidence', 'sort'].map(id => document.getElementById(id));
-const [city, kind, focus, evidence, sort] = filters;
+const filters = ['city', 'sample', 'kind', 'focus', 'evidence', 'sort'].map(id => document.getElementById(id));
+const [city, sample, kind, focus, evidence, sort] = filters;
 const query = one('#search');
 const localOnly = one('#local-only');
 const results = one('#results');
@@ -78,9 +78,9 @@ function renderShelves() {
 }
 
 function accountRow(account) {
-  const place = account.city ? account.city : '覆盖' + account.coverage;
+  const place = account.city || (account.coverage ? '覆盖' + account.coverage : '坐标待核');
   const coverage = account.city && account.coverage ? ' · 覆盖' + account.coverage : '';
-  const tags = [place + coverage, account.kind, account.focus, account.role].filter(Boolean).map(escape).join(' · ');
+  const tags = [place + coverage, account.kind, account.focus, account.role, account.matrix === 'wang' && '王老师／老王'].filter(Boolean).map(escape).join(' · ');
   const tone = account.focus === '音乐' ? 'music' : account.focus === '艺术' ? 'art' : 'dual';
   return '<article class="account"><div class="account-mark ' + tone + '" aria-hidden="true">' +
     (tone === 'music' ? '音' : tone === 'art' ? '艺' : '双') + '</div><div class="account-main">' +
@@ -99,11 +99,12 @@ function render() {
     (!savedOnly || saved.has(account.key)) &&
     (!shelf || shelf.match(account)) &&
     inCity(account, city.value, localOnly.checked) &&
+    (sample.value === 'wang' ? account.matrix === 'wang' : !sample.value || account.sample === sample.value) &&
     (!kind.value || account.kind === kind.value) &&
     (!focus.value || account.focus.includes(focus.value)) &&
     (!evidence.value || evidenceGroup(account) === evidence.value) &&
     (!word || [account.name, account.handle, account.city, account.coverage, account.location, account.focus, account.kind, account.role,
-      account.summary, account.title, account.topics].some(value => value?.toLocaleLowerCase().includes(word)))
+      account.summary, account.title, account.topics, account.aliases].some(value => value?.toLocaleLowerCase().includes(word)))
   );
   if (sort.value) visible.sort((a, b) => numeric(b[sort.value]) - numeric(a[sort.value]));
   const tag = savedOnly ? '我的清单 · ' : shelf ? shelf.title + ' · ' : '';
@@ -127,7 +128,7 @@ function showDossier(account, updateUrl) {
   const relation = all.find(item => item.key === account.relation);
   const observedAt = account.checkedAt || (account.handle ? '2026-12-06' : '2026-12-07');
   const info = [account.city || '本地坐标待核对', account.coverage && '覆盖 ' + account.coverage, account.kind,
-    account.focus, account.role, '核对日期 ' + observedAt].filter(Boolean).map(escape).join(' · ');
+    account.focus, account.role, account.sample === 'national' && '全国对照', '核对日期 ' + observedAt].filter(Boolean).map(escape).join(' · ');
   const dates = account.dates ? detailSection('近期发文样本', account.dates + '。' + account.topics) : '';
   const related = account.related?.length ? '<ul class="detail-links">' + account.related.map(item =>
     '<li>' + anchor(item.url, item.title) + '</li>').join('') + '</ul>' : '';
@@ -141,6 +142,7 @@ function showDossier(account, updateUrl) {
     '<div><dt>获赞与收藏</dt><dd>' + escape(account.engagement ?? '未采') + '</dd></div>' +
     '<div><dt>30／90 天发文下界</dt><dd>' + escape(account.cadence ?? '未采') + '</dd></div></dl>' +
     detailSection('地域证据', account.location) + dates +
+    (account.relationship ? detailSection('矩阵关联证据', account.relationship) : '') +
     '<section class="detail-section"><h3>' + (account.handle ? '代表笔记与来源' : '公开核对来源') + '</h3>' +
     '<p>' + anchor(account.source, account.title) + (account.metrics ? ' · 赞／藏／评 ' + escape(account.metrics) : '') + '</p>' +
     '<p>' + escape(account.evidence) + '</p>' + related + '</section>' +
@@ -250,6 +252,14 @@ for (const button of document.querySelectorAll('[data-city]')) {
   const covered = all.filter(account => account.city !== name && inCity(account, name, false)).length;
   button.querySelector('.city-count').textContent = direct + ' 本地' + (covered ? ' · ' + covered + ' 覆盖' : '');
 }
+const existingCities = new Set(Array.from(city.options, option => option.value));
+const extraCities = [...new Set(all.flatMap(account => [account.city, ...(account.coverage || '').split('／')]))]
+  .filter(name => name && !existingCities.has(name));
+extraCities.sort((a, b) => a.localeCompare(b, 'zh-Hans'));
+for (const name of extraCities) city.add(new Option(name));
+const requestedSample = new URLSearchParams(location.search).get('sample');
+if (requestedSample === 'wang' || requestedSample === 'national') sample.value = requestedSample;
+
 const profileCount = new Set(all.map(account => account.url).filter(url =>
   /^https:\/\/www\.xiaohongshu\.com\/user\/profile\/[a-f\d]{24}$/.test(url)
 )).size;

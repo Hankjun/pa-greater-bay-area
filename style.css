@@ -58,7 +58,7 @@ h2{font:700 35px/1.24 var(--serif);letter-spacing:-.04em}
 .art .shelf-art{border:1px solid;transform:skewY(-21deg) rotate(-10deg);box-shadow:inset 10px 10px #382b21,inset 11px 11px currentColor,inset 24px 24px #382b21,inset 25px 25px currentColor}
 .music .shelf-art{border-radius:50%;background:repeating-radial-gradient(ellipse,currentColor 0 1px,transparent 2px 8px);transform:rotate(-28deg)}
 .teacher .shelf-art{background:linear-gradient(135deg,transparent 49%,currentColor 50% 51%,transparent 52%),repeating-linear-gradient(90deg,transparent 0 19px,currentColor 20px 21px),repeating-linear-gradient(transparent 0 19px,currentColor 20px 21px);clip-path:polygon(0 45%,80% 0,100% 30%,100% 75%,20% 100%)}
-.filters{display:grid;grid-template-columns:minmax(205px,2.1fr) repeat(5,minmax(0,1fr));gap:10px;padding:13px;background:var(--deep);border:1px solid var(--line);border-radius:6px}
+.filters{display:grid;grid-template-columns:minmax(195px,2fr) repeat(6,minmax(0,1fr));gap:10px;padding:13px;background:var(--deep);border:1px solid var(--line);border-radius:6px}
 .filters label{display:grid;gap:4px;min-width:0}
 .label{font-size:14px;color:var(--muted)}
 .filters input,.filters select{width:100%;height:41px;border:1px solid var(--line);border-radius:4px;background:#222923;color:var(--text);padding:7px 10px;font-size:15px}
