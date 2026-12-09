@@ -3126,13 +3126,50 @@ const expansion = [
     "focus": "艺术",
     "role": "主号样本",
     "summary": "主页自述曾任艺术留学机构创始人，置顶笔记说明面向学生和家长提供选机构与老师的判断建议。",
-    "relationship": "资料版在简介中直接写出 @王老师艺术留学。老王聊、老王说的公开标题自述为原斯芬克创始人，属于同系列线索。",
+    "relationship": "资料版和交互垂类号均在公开简介中直接写出 @王老师艺术留学。老王聊、老王说的公开标题自述为原斯芬克创始人，属于同系列线索。",
     "location": "面向艺术留学选择的内容账号，授课城市未确认。",
     "evidence": "12 月 9 日核对公开主页。粉丝与赞藏为单个账号页面显示值。单篇互动、30／90 天发文和评论需求未采集。",
     "related": [
       {
+        "url": "https://www.xiaohongshu.com/user/profile/62b4115f000000001b028226",
+        "title": "王老师讲交互留学 · 交互垂类号"
+      },
+      {
         "url": "https://www.sfkedu.com/news/1256.html",
         "title": "斯芬克公开资料里的创始人姓名：王阳"
+      }
+    ]
+  },
+  {
+    "key": "62b4115f000000001b028226",
+    "name": "王老师讲交互留学",
+    "handle": "49321468010",
+    "fans": "3123",
+    "engagement": "1.6万",
+    "source": "https://www.xiaohongshu.com/explore/6b0858da000000002b027ceb",
+    "title": "交互设计留学规划的出发点还是回归产业和人",
+    "url": "https://www.xiaohongshu.com/user/profile/62b4115f000000001b028226",
+    "sample": "national",
+    "status": "小红书主页实采",
+    "checkedAt": "2026-12-09",
+    "matrix": "wang",
+    "aliases": "王老师的交互留学课 王老师艺术留学 王洋艺术留学 王阳 HCI 数媒 服务设计 AI+设计",
+    "kind": "团队个人号",
+    "focus": "艺术",
+    "role": "交互设计垂类分号",
+    "summary": "主页以就业倒推留学规划为定位，覆盖交互设计、数字媒体、服务设计及 AI＋设计。可见选题包括国家与院校比较、岗位与产业方向、作品集机构选择。",
+    "relationship": "公开简介直接写出 @王老师艺术留学，可与主号独立小红书号对照。抖音对应标题出现账号名「王老师的交互留学课」。",
+    "location": "所在地仅见 IP 属地北京，实际授课城市未确认。",
+    "evidence": "12 月 9 日核对公开主页。用户搜索卡片显示 218 篇笔记。代表笔记可见标题、日期及话题，未核对视频口播。单篇互动、30／90 天发文量与评论需求未采集。",
+    "relation": "60d548db000000002002c2f0",
+    "related": [
+      {
+        "url": "https://www.xiaohongshu.com/explore/6889e4a0000000002303052c",
+        "title": "交互设计留学 国家差距居然这么大"
+      },
+      {
+        "url": "https://www.xiaohongshu.com/explore/6afdaa18000000002b01f002",
+        "title": "交互设计留学前重点关注这个岗位"
       }
     ]
   },
