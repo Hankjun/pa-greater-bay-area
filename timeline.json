@@ -2,6 +2,19 @@
   "version": 1,
   "batches": [
     {
+      "id": "2026-12-09T16",
+      "kind": "scheduled",
+      "day": "2026-12-09",
+      "at": "2026-12-09T16:00:00+08:00",
+      "window": "08:00–16:00",
+      "label": "八小时简报",
+      "status": "blocked",
+      "target": 201,
+      "checked": 0,
+      "digest": "本次可用的 Chrome 会话打开小红书时跳转 Rednote。公开主页能显示标题，点击笔记核对发布日期时需要登录。本时段尚无账号完成窗口核对。",
+      "posts": []
+    },
+    {
       "id": "2026-12-09T08",
       "kind": "scheduled",
       "day": "2026-12-09",
