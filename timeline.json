@@ -2,6 +2,19 @@
   "version": 1,
   "batches": [
     {
+      "id": "2026-12-12T08",
+      "kind": "scheduled",
+      "day": "2026-12-12",
+      "at": "2026-12-12T08:00:00+08:00",
+      "window": "00:00–08:00",
+      "label": "八小时简报",
+      "status": "blocked",
+      "target": 201,
+      "checked": 0,
+      "digest": "Rednote 登录交接仍待完成，本窗口的公开笔记尚未核对。",
+      "posts": []
+    },
+    {
       "id": "2026-12-11T08",
       "kind": "scheduled",
       "day": "2026-12-11",
