@@ -2,6 +2,19 @@
   "version": 1,
   "batches": [
     {
+      "id": "2026-12-14T16",
+      "kind": "scheduled",
+      "day": "2026-12-14",
+      "at": "2026-12-14T16:00:00+08:00",
+      "window": "08:00–16:00",
+      "label": "八小时简报",
+      "status": "blocked",
+      "target": 201,
+      "checked": 0,
+      "digest": "Rednote 网页端可见部分主页标题，打开笔记后未能读取发布日期，需重新登录。201 个账号的本时段动态均待核查。",
+      "posts": []
+    },
+    {
       "id": "2026-12-14T08",
       "kind": "scheduled",
       "day": "2026-12-14",
