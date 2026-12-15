@@ -2,6 +2,32 @@
   "version": 1,
   "batches": [
     {
+      "id": "2026-12-15T16",
+      "kind": "scheduled",
+      "day": "2026-12-15",
+      "at": "2026-12-15T16:00:00+08:00",
+      "window": "08:00–16:00",
+      "label": "八小时简报",
+      "status": "blocked",
+      "target": 201,
+      "checked": 0,
+      "digest": "Rednote 网页端提示登录，无法核实本时段的公开笔记发布时间。201 个账号均待核查。",
+      "posts": []
+    },
+    {
+      "id": "2026-12-15T08",
+      "kind": "scheduled",
+      "day": "2026-12-15",
+      "at": "2026-12-15T08:00:00+08:00",
+      "window": "00:00–08:00",
+      "label": "八小时简报",
+      "status": "blocked",
+      "target": 201,
+      "checked": 0,
+      "digest": "Rednote 网页端提示登录，无法核实本时段的公开笔记发布时间。201 个账号均待核查。",
+      "posts": []
+    },
+    {
       "id": "2026-12-15T00",
       "kind": "scheduled",
       "day": "2026-12-15",
