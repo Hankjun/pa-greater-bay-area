@@ -149,6 +149,7 @@ function showDossier(account, updateUrl) {
     (relation ? '<section class="detail-section"><h3>关联档案</h3><button class="text-button" data-open="' + relation.key + '">' +
       escape(relation.name) + '</button></section>' : '') +
     '<div class="dossier-actions">' + saveButton(account, false) +
+    (/^[a-f0-9]{24}$/.test(account.key) ? '<a href="strategy.html?account=' + account.key + '">查看策略图谱</a>' : '') +
     (account.url === account.source ? '' : anchor(account.url, (account.platform || '小红书') + '主页')) + '</div>';
 
   if (!dialog.open) dialog.showModal();

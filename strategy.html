@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>品牌策略图谱 · 深圳AF调研</title>
+<link rel="stylesheet" href="style.css?v=20261209">
+<link rel="stylesheet" href="theme.css?v=1">
+<link rel="stylesheet" href="strategy.css?v=1">
+<script src="theme.js?v=1"></script>
+<script defer src="accounts.js"></script>
+<script defer src="hong-kong.js"></script>
+<script defer src="expansion.js?v=20261209.2"></script>
+<script defer src="strategy.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#paths">跳至笔记明细</a>
+<header class="site-head"><div class="wrap header-inner">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true">PA</span>深圳AF调研</a>
+<nav aria-label="主导航"><a href="index.html#catalog">账号目录</a><a href="timeline.html">小红书动态</a><a href="strategy.html" class="current" aria-current="page">策略图谱</a></nav>
+</div></header>
+<main class="wrap">
+<section class="mast">
+<div><p class="kicker">深圳 AF 研究室　 /　 CONTENT ATLAS</p>
+<h1>品牌策略<span>图谱</span></h1>
+<p id="overview" role="status">正在汇总档案与时间轴…</p></div>
+<div class="metrics" id="metrics"></div>
+</section>
+<div class="toolbar">
+<label>账号或选题<input id="q" type="search" placeholder="搜账号、标题、标签…"></label>
+<label>地区与样本<select id="area"><option value="">全部样本</option><option>深圳</option><option>广州</option><option>香港</option><option>全国对照</option><option>王老师／老王</option></select></label>
+<label>指定账号<select id="who"><option value="">全部账号</option></select></label>
+<label>笔记来源<select id="source"><option value="">全部来源</option><option>时间轴</option><option>档案代表笔记</option></select></label>
+<button id="clear" class="text-button">重置</button>
+</div>
+<section class="figure" aria-labelledby="heading">
+<div class="fig-head"><h2 id="heading">账号与内容路径</h2><p id="guide">点选节点可组合筛选，连线宽度代表笔记数</p></div>
+<div id="chosen"></div>
+<div id="chart"></div>
+<div class="insight" id="insight"></div>
+</section>
+<details class="rules"><summary>分类依据与样本边界</summary>
+<p>收录有公开小红书主页的账号。合并时间轴和档案中的代表笔记，按笔记 ID 去重，同一笔记优先显示时间轴记录。地区含档案中明确的服务覆盖地。各账号采集频率不同，笔记量不代表实际发文总量。</p>
+<p>每篇笔记按标题中的关键词优先匹配一个选题、一个分析标签和一种可能的品牌策略。标题不足时用已收录的摘要辅助判断，标题级记录只用标题。标签由本站归纳，未采集原帖话题词。策略是对内容作用的推断，不能据此判断品牌内部意图、账号归属或转化率。</p>
+<p id="rule-list"></p></details>
+<section id="compare"><div class="fig-head"><h2>账号策略对照</h2><p>依次展示账号、最常见选题与标签、策略分布 · 点击账号查看完整路径</p></div><div id="compare-list"></div><button class="small-button" id="expand" hidden>展开全部账号</button></section>
+<section id="paths"><div class="fig-head"><h2>笔记明细</h2><p id="total" aria-live="polite"></p></div>
+<div id="rows"></div><button id="more" class="small-button" hidden>再显示 20 条</button></section>
+</main>
+<footer><div class="wrap"><strong>深圳AF调研</strong><a href="timeline.html">查看小红书动态 ↗</a></div></footer>
+</body></html>
